@@ -1,18 +1,23 @@
 # Working on temperature-typescript
 
-This is a new project. It serves one static page and has no language, framework, or database yet. The first change proposes them in its `spec.md`, and its code replaces the placeholder.
+This project is a TypeScript web application that serves current temperatures for three cities (Tokyo, London, and New York) with interactive unit switching between Celsius and Fahrenheit.
 
 ## Contract with Pumphouse
 
 - `Dockerfile` builds one image that serves HTTP on `$PORT`. It runs as user 10001 with no added privileges.
 - `pumphouse.yaml` names the `setup`, `lint`, `test`, and `build` commands and the `health` path.
-- A project with dependencies commits a lockfile. The setup command and the `Dockerfile` both install exactly what it lists.
+- A project with dependencies commits a lockfile. The setup command and the `Dockerfile` both install exactly what it lists (`package-lock.json` and `npm ci`).
 - `.github/workflows/` belongs to Pumphouse and cannot be changed here.
 
 ## Conventions
 
-There are none yet. Add them here as the project grows.
+- Language and runtime: TypeScript 5.x/6.x compiled targeting ES2022 on Node.js.
+- Framework: Express 5.x serving API routes (`/health`, `/api/temperatures`) and static files from `public/`.
+- Testing: Node's native test runner (`node:test`) and assertion library (`node:assert`) alongside `supertest` for HTTP integration tests.
+- Linting: ESLint flat config (`eslint.config.js`) using `@eslint/js` and `typescript-eslint`.
+- Temperature service: City temperature readings are stored in-memory in `src/temperatures.ts` because sandbox network proxies restrict external weather API requests.
 
 ## Known mistakes
 
-None yet.
+- Outbound network requests to external weather APIs fail due to sandbox proxy restrictions. Keep data self-contained in the service.
+- When compiling TypeScript with CommonJS output, ensure `tsconfig.json` specifies `"types": ["node"]` so that node built-in modules (`node:test`, `node:assert`, etc.) resolve properly.

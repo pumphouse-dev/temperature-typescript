@@ -2,19 +2,50 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>temperature-typescript</title>
-    <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 1rem/1.6 system-ui, sans-serif; background: #f4f6f5; color: #1c2420; }
-      main { padding: 2rem; max-width: 32rem; }
-      h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.5rem; }
-      p { margin: 0; color: #55615b; }
-    </style>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <main>
-      <h1>temperature-typescript</h1>
-      <p>Nothing has been built here yet.</p>
-    </main>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="header-content">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">🌡️</span>
+            <h1>temperature-typescript</h1>
+          </div>
+          <div class="controls">
+            <div class="unit-toggle" role="group" aria-label="Select temperature unit">
+              <button id="unit-c" class="btn-toggle active" aria-pressed="true" data-unit="C" type="button">°C</button>
+              <button id="unit-f" class="btn-toggle" aria-pressed="false" data-unit="F" type="button">°F</button>
+            </div>
+            <button id="refresh-btn" class="btn btn-refresh" type="button" aria-label="Refresh temperature data">
+              <span class="refresh-icon" aria-hidden="true">↻</span>
+              <span class="refresh-text">Refresh</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div id="error-banner" class="error-banner" role="alert" hidden>
+          <div class="error-content">
+            <span class="error-icon" aria-hidden="true">⚠️</span>
+            <span id="error-message" class="error-message">Unable to load temperature data.</span>
+          </div>
+          <button id="retry-btn" class="btn btn-retry" type="button">Retry</button>
+        </div>
+
+        <section id="cards-container" class="cards-grid" aria-label="City current temperatures" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </section>
+
+        <footer class="status-bar">
+          <p id="last-updated" class="last-updated"></p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
   </body>
 </html>
