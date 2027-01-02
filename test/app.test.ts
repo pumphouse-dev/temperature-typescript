@@ -18,6 +18,29 @@ describe('HTTP Application Integration Tests', () => {
     });
   });
 
+  describe('Static client assets', () => {
+    it('serves client JavaScript that renders date and time under each temperature', async () => {
+      const response = await request(app).get('/app.js');
+      assert.strictEqual(response.status, 200);
+      assert.match(response.headers['content-type'] ?? '', /javascript/);
+      assert.match(response.text, /temp-reading/);
+      assert.match(response.text, /temp-timestamp/);
+      assert.match(response.text, /temp-time/);
+      assert.match(response.text, /formatDateTime/);
+      assert.match(response.text, /toLocaleString/);
+      assert.match(response.text, /city\.updatedAt/);
+    });
+
+    it('serves stylesheet with styles for temperature reading and timestamp', async () => {
+      const response = await request(app).get('/style.css');
+      assert.strictEqual(response.status, 200);
+      assert.match(response.headers['content-type'] ?? '', /text\/css/);
+      assert.match(response.text, /\.temp-reading/);
+      assert.match(response.text, /\.temp-timestamp/);
+      assert.match(response.text, /\.temp-time/);
+    });
+  });
+
   describe('GET /health', () => {
     it('returns status 200 and ok json payload', async () => {
       const response = await request(app).get('/health');
@@ -60,6 +83,10 @@ describe('HTTP Application Integration Tests', () => {
         const expectedF = Math.round(((city.temperatureC * 9) / 5 + 32) * 10) / 10;
         assert.strictEqual(city.temperatureF, expectedF);
         assert.ok(typeof city.updatedAt === 'string');
+
+        // Ensure updatedAt parses as a valid date
+        const parsedDate = new Date(city.updatedAt);
+        assert.ok(!isNaN(parsedDate.getTime()));
       }
     });
 
