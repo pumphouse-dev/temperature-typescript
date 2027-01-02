@@ -15,6 +15,7 @@ describe('HTTP Application Integration Tests', () => {
       assert.strictEqual(response.status, 200);
       assert.match(response.headers['content-type'] ?? '', /text\/html/);
       assert.match(response.text, /temperature-typescript/i);
+      assert.match(response.text, /id="error-banner"[^>]*hidden/);
     });
   });
 
@@ -29,15 +30,18 @@ describe('HTTP Application Integration Tests', () => {
       assert.match(response.text, /formatDateTime/);
       assert.match(response.text, /toLocaleString/);
       assert.match(response.text, /city\.updatedAt/);
+      assert.match(response.text, /errorBanner\.style\.display\s*=\s*'none'/);
     });
 
-    it('serves stylesheet with styles for temperature reading and timestamp', async () => {
+    it('serves stylesheet with styles for temperature reading, timestamp, and hidden elements', async () => {
       const response = await request(app).get('/style.css');
       assert.strictEqual(response.status, 200);
       assert.match(response.headers['content-type'] ?? '', /text\/css/);
       assert.match(response.text, /\.temp-reading/);
       assert.match(response.text, /\.temp-timestamp/);
       assert.match(response.text, /\.temp-time/);
+      assert.match(response.text, /\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
+      assert.match(response.text, /\.error-banner\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
     });
   });
 

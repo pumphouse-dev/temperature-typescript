@@ -21,3 +21,4 @@ This project is a TypeScript web application that serves current temperatures fo
 
 - Outbound network requests to external weather APIs fail due to sandbox proxy restrictions. Keep data self-contained in the service.
 - When compiling TypeScript with CommonJS output, ensure `tsconfig.json` specifies `"types": ["node"]` so that node built-in modules (`node:test`, `node:assert`, etc.) resolve properly.
+- Styling a container with `display: flex` overrides the HTML `hidden` attribute due to CSS rule specificity. Ensure `[hidden] { display: none !important; }` or specific class `[hidden]` selectors are included in CSS, and explicitly toggle `style.display` when hiding or displaying alert/error banners.
