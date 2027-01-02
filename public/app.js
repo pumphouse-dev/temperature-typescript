@@ -48,6 +48,7 @@
   function hideError() {
     if (errorBanner) {
       errorBanner.hidden = true;
+      errorBanner.style.display = 'none';
     }
   }
 
@@ -55,6 +56,7 @@
     if (errorBanner && errorMessage) {
       errorMessage.textContent = msg || 'Unable to load temperature data.';
       errorBanner.hidden = false;
+      errorBanner.style.display = 'flex';
     }
   }
 
